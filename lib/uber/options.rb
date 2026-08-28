@@ -4,8 +4,6 @@ require "uber/option"
 module Uber
   class Options < Hash
     def initialize(options)
-      @static = options
-
       options.each do |k,v|
         self[k] = Option[v, instance_exec: true]
       end
