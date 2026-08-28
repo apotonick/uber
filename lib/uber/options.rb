@@ -25,6 +25,8 @@ module Uber
       self[key].(*args)
     end
 
+    ruby2_keywords(:evaluate, :eval) if respond_to?(:ruby2_keywords, true)
+
   private
 
     # DEPRECATED! PLEASE USE UBER::OPTION.
@@ -46,6 +48,7 @@ module Uber
 
         evaluate_for(context, *args)
       end
+      ruby2_keywords(:call) if respond_to?(:ruby2_keywords, true)
       alias_method :evaluate, :call
 
       def dynamic?
@@ -88,6 +91,7 @@ module Uber
       def callable!(context, *args)
         @value.call(context, *args)
       end
+      ruby2_keywords(:evaluate_for, :method!, :proc!, :callable!) if respond_to?(:ruby2_keywords, true)
     end
   end
 end
