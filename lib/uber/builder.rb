@@ -16,6 +16,8 @@ module Uber
         context
       end
 
+      ruby2_keywords(:call) if respond_to?(:ruby2_keywords, true)
+
       def <<(proc)
         super Uber::Option[proc, instance_exec: true]
       end
@@ -36,6 +38,7 @@ module Uber
       def build!(context, *args)
         builders.(context, *args)
       end
+      ruby2_keywords(:build!) if respond_to?(:ruby2_keywords, true)
     end
   end
 end
